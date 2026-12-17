@@ -1,129 +1,50 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Viveiro Manager</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123f2d"><title>Viveiro Manager</title>
 <style>
-:root{--green:#176b45;--green2:#e8f3ed;--ink:#17231d;--muted:#68766e;--line:#e4eae6;--bg:#f5f8f6;--white:#fff;--red:#b33b36}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
-header{background:#123f2d;color:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:20px;font-weight:750;letter-spacing:.2px}.brand small{display:block;font-size:12px;font-weight:400;opacity:.75}
-main{max-width:1180px;margin:24px auto;padding:0 16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-button,.tab{border:0;border-radius:9px;padding:10px 14px;font-weight:650;cursor:pointer;background:#e8eee9;color:#244333}
-button.primary,.tab.active{background:var(--green);color:white}button.danger{background:#fae9e8;color:var(--red)}button.small{padding:7px 10px;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 8px #102d1b08}
-.metric label{color:var(--muted);font-size:13px}.metric strong{display:block;font-size:27px;margin-top:5px}
-.panel{margin-bottom:16px}.panel h2{font-size:17px;margin:0 0 14px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-input,select{width:100%;padding:10px 11px;border:1px solid #d8e2db;border-radius:8px;background:white;font:inherit;color:var(--ink)}
-label.field{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
-.actions{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:12px}
-table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:650;background:#f8faf8}
-.tablewrap{overflow:auto}.empty{padding:22px;text-align:center;color:var(--muted)}
-.hidden{display:none!important}.pill{display:inline-block;background:var(--green2);color:var(--green);padding:3px 8px;border-radius:30px;font-size:12px;font-weight:650}
-.note{font-size:12px;color:var(--muted);margin-top:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
-@media(max-width:460px){.formgrid{grid-template-columns:1fr}.grid{gap:8px}.metric strong{font-size:22px}main{margin:15px auto}}
-</style>
-</head>
-<body>
-<header><div class="brand">🌱 Viveiro Manager<small>Gestão simples da produção e das vendas</small></div><div id="today"></div></header>
+:root{--green:#176b45;--deep:#123f2d;--pale:#eaf4ee;--ink:#18251e;--muted:#68766e;--line:#e3eae5;--bg:#f4f7f5;--white:#fff;--red:#b33b36;--amber:#9a6412}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}header{background:var(--deep);color:#fff;padding:18px max(16px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:20px;font-weight:800}.brand small{display:block;font-size:12px;font-weight:400;opacity:.75}main{max-width:1180px;margin:22px auto;padding:0 16px}.tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;margin-bottom:8px}.tab{white-space:nowrap;border:0;border-radius:9px;padding:10px 13px;font-weight:650;background:#e6ede8;color:#244333;cursor:pointer}.tab.active,button.primary{background:var(--green);color:#fff}button{border:0;border-radius:9px;padding:10px 13px;font-weight:650;cursor:pointer;background:#e8eee9;color:#244333}button.danger{background:#fae9e8;color:var(--red)}button.small{padding:7px 9px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 8px #102d1b08}.metric label{font-size:13px;color:var(--muted)}.metric strong{display:block;font-size:26px;margin-top:5px}.panel{margin-bottom:15px}.panel h2{font-size:17px;margin:0 0 14px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}label.field{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d8e2db;border-radius:8px;background:white;font:inherit;color:var(--ink)}.actions{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:650;background:#f8faf8}.empty{text-align:center;padding:22px;color:var(--muted)}.hidden{display:none!important}.pill{display:inline-block;background:var(--pale);color:var(--green);padding:3px 8px;border-radius:30px;font-size:12px;font-weight:650}.note{font-size:12px;color:var(--muted);margin-top:9px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.warn{color:var(--amber);background:#fff5df;padding:10px;border-radius:9px;font-size:13px}.quick{display:flex;gap:8px;flex-wrap:wrap}.sub{font-size:12px;color:var(--muted)}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}@media(max-width:460px){.formgrid{grid-template-columns:1fr}.metric strong{font-size:22px}main{margin:14px auto}}
+</style></head><body>
+<header><div class="brand">🌱 Viveiro Manager<small>Gestão de produção, estoque e vendas</small></div><span id="today"></span></header>
 <main>
 <nav class="tabs">
-<button class="tab active" data-tab="inicio">Visão geral</button>
-<button class="tab" data-tab="producao">Produção</button>
-<button class="tab" data-tab="estoque">Estoque</button>
-<button class="tab" data-tab="clientes">Clientes</button>
-<button class="tab" data-tab="pedidos">Pedidos</button>
+<button class="tab active" data-tab="inicio">Visão geral</button><button class="tab" data-tab="producao">Produção</button><button class="tab" data-tab="estoque">Estoque</button><button class="tab" data-tab="clientes">Clientes</button><button class="tab" data-tab="vendas">Vendas</button><button class="tab" data-tab="movimentos">Movimentações</button>
 </nav>
-
 <section id="inicio">
 <div class="grid">
-<div class="card metric"><label>Mudas em produção</label><strong id="mProdu">0</strong></div>
-<div class="card metric"><label>Estoque pronto</label><strong id="mStock">0</strong></div>
-<div class="card metric"><label>Pedidos registrados</label><strong id="mOrders">0</strong></div>
-<div class="card metric"><label>Vendas registradas</label><strong id="mSales">R$ 0,00</strong></div>
-</div>
-<div class="two">
-<div class="panel"><h2>Resumo da operação</h2><p>Use os módulos acima para registrar lotes, estoque, clientes e pedidos.</p><p><span class="pill">Dica</span> Cadastre primeiro um lote de produção e depois registre as mudas prontas no estoque.</p></div>
-<div class="panel"><h2>Comece por aqui</h2><p>1. Registre a produção por espécie e lote.</p><p>2. Atualize o estoque quando as mudas estiverem prontas.</p><p>3. Cadastre clientes e registre pedidos.</p></div>
-</div>
+<div class="card metric"><label>Mudas em produção</label><strong id="mProdu">0</strong></div><div class="card metric"><label>Estoque disponível</label><strong id="mStock">0</strong></div><div class="card metric"><label>Vendas realizadas</label><strong id="mSales">0</strong></div><div class="card metric"><label>Faturamento registrado</label><strong id="mRevenue">R$ 0,00</strong></div>
+</div><div class="two"><div class="panel"><h2>Resumo da operação</h2><p>Controle lotes, acompanhe o estoque e registre vendas em áreas separadas.</p><div class="quick"><button class="primary" onclick="go('vendas')">＋ Nova venda</button><button onclick="go('estoque')">＋ Entrada no estoque</button><button onclick="go('movimentos')">Ver movimentações</button></div></div><div class="panel"><h2>Últimas vendas</h2><div id="recentSales" class="sub">Nenhuma venda registrada.</div></div></div>
 </section>
-
-<section id="producao" class="hidden">
-<div class="panel">
-<div class="section-head"><h2>Novo lote de produção</h2></div>
-<form id="prodForm">
-<div class="formgrid">
-<div><label class="field">Espécie / variedade</label><input name="species" required placeholder="Ex.: Eucalipto urograndis"></div>
-<div><label class="field">Identificação do lote</label><input name="lot" required placeholder="Ex.: EUC-001"></div>
-<div><label class="field">Quantidade inicial de mudas</label><input name="qty" type="number" min="1" required></div>
-<div><label class="field">Data de início</label><input name="date" type="date" required></div>
-<div><label class="field">Etapa</label><select name="stage"><option>Semeadura</option><option>Germinação</option><option>Crescimento</option><option>Rustificação</option><option>Pronto para venda</option></select></div>
-</div><div class="actions"><button class="primary">Adicionar lote</button></div>
-</form></div>
-<div class="panel"><h2>Lotes cadastrados</h2><div class="tablewrap"><table><thead><tr><th>Lote</th><th>Espécie</th><th>Quantidade</th><th>Etapa</th><th>Início</th><th></th></tr></thead><tbody id="prodRows"></tbody></table></div></div>
-</section>
-
-<section id="estoque" class="hidden">
-<div class="panel"><h2>Registrar estoque pronto para venda</h2>
-<form id="stockForm"><div class="formgrid">
-<div><label class="field">Espécie / variedade</label><input name="species" required placeholder="Ex.: Eucalipto urograndis"></div>
-<div><label class="field">Quantidade disponível</label><input name="qty" type="number" min="1" required></div>
-<div><label class="field">Preço unitário (R$)</label><input name="price" type="number" min="0" step=".01" required></div>
-</div><div class="actions"><button class="primary">Adicionar ao estoque</button></div></form></div>
-<div class="panel"><h2>Estoque disponível</h2><div class="tablewrap"><table><thead><tr><th>Espécie</th><th>Quantidade</th><th>Preço unitário</th><th>Valor potencial</th><th></th></tr></thead><tbody id="stockRows"></tbody></table></div></div>
-</section>
-
-<section id="clientes" class="hidden">
-<div class="panel"><h2>Novo cliente</h2><form id="clientForm"><div class="formgrid">
-<div><label class="field">Nome / empresa</label><input name="name" required></div>
-<div><label class="field">Telefone</label><input name="phone" placeholder="(xx) xxxxx-xxxx"></div>
-<div><label class="field">Cidade</label><input name="city"></div>
-</div><div class="actions"><button class="primary">Cadastrar cliente</button></div></form></div>
-<div class="panel"><h2>Clientes cadastrados</h2><div class="tablewrap"><table><thead><tr><th>Nome</th><th>Telefone</th><th>Cidade</th><th></th></tr></thead><tbody id="clientRows"></tbody></table></div></div>
-</section>
-
-<section id="pedidos" class="hidden">
-<div class="panel"><h2>Novo pedido</h2><form id="orderForm"><div class="formgrid">
-<div><label class="field">Cliente</label><select name="client" id="orderClient" required></select></div>
-<div><label class="field">Produto / espécie</label><select name="stock" id="orderStock" required></select></div>
-<div><label class="field">Quantidade</label><input name="qty" type="number" min="1" required></div>
-<div><label class="field">Data</label><input name="date" type="date" required></div>
-</div><div class="actions"><button class="primary">Registrar pedido</button></div></form><p class="note">Ao registrar o pedido, a quantidade é descontada do estoque disponível. Esta versão não possui cancelamento ou estorno automático.</p></div>
-<div class="panel"><h2>Pedidos registrados</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Cliente</th><th>Produto</th><th>Quantidade</th><th>Total</th></tr></thead><tbody id="orderRows"></tbody></table></div></div>
-</section>
-<p class="note">Versão inicial de demonstração: os dados ficam salvos somente neste navegador/dispositivo. Ainda não há login, sincronização em nuvem, backup automático ou separação entre empresas. Não utilize dados sensíveis ou dados reais de clientes nesta versão.</p>
+<section id="producao" class="hidden"><div class="panel"><h2>Novo lote de produção</h2><form id="prodForm"><div class="formgrid"><div><label class="field">Espécie / variedade</label><input name="species" required placeholder="Ex.: Eucalipto urograndis"></div><div><label class="field">Identificação do lote</label><input name="lot" required placeholder="Ex.: EUC-001"></div><div><label class="field">Quantidade inicial</label><input name="qty" type="number" min="1" required></div><div><label class="field">Data de início</label><input name="date" type="date" required></div><div><label class="field">Etapa</label><select name="stage"><option>Semeadura</option><option>Germinação</option><option>Crescimento</option><option>Rustificação</option><option>Pronto para venda</option></select></div></div><div class="actions"><button class="primary">Adicionar lote</button></div></form></div><div class="panel"><h2>Lotes cadastrados</h2><div class="tablewrap"><table><thead><tr><th>Lote</th><th>Espécie</th><th>Quantidade</th><th>Etapa</th><th>Início</th><th></th></tr></thead><tbody id="prodRows"></tbody></table></div></div></section>
+<section id="estoque" class="hidden"><div class="panel"><h2>Adicionar produto ao estoque</h2><form id="stockForm"><div class="formgrid"><div><label class="field">Produto / espécie / variedade</label><input name="species" required placeholder="Ex.: Eucalipto urograndis"></div><div><label class="field">Quantidade</label><input name="qty" type="number" min="1" required></div><div><label class="field">Preço unitário (R$)</label><input name="price" type="number" min="0" step=".01" required></div></div><div class="actions"><button class="primary">Registrar entrada</button></div></form><p class="note">Use este formulário para cadastrar produtos e registrar entradas de estoque. Para retirar, ajustar ou descartar produtos sem venda, use Movimentações.</p></div><div class="panel"><h2>Produtos em estoque</h2><div class="tablewrap"><table><thead><tr><th>Produto</th><th>Quantidade</th><th>Preço unitário</th><th>Valor potencial</th><th>Ações</th></tr></thead><tbody id="stockRows"></tbody></table></div></div></section>
+<section id="clientes" class="hidden"><div class="panel"><h2>Novo cliente</h2><form id="clientForm"><div class="formgrid"><div><label class="field">Nome / empresa</label><input name="name" required></div><div><label class="field">Telefone</label><input name="phone" placeholder="(xx) xxxxx-xxxx"></div><div><label class="field">Cidade</label><input name="city"></div></div><div class="actions"><button class="primary">Cadastrar cliente</button></div></form></div><div class="panel"><h2>Clientes cadastrados</h2><div class="tablewrap"><table><thead><tr><th>Nome</th><th>Telefone</th><th>Cidade</th><th></th></tr></thead><tbody id="clientRows"></tbody></table></div></div></section>
+<section id="vendas" class="hidden"><div class="panel"><h2>Registrar venda</h2><form id="saleForm"><div class="formgrid"><div><label class="field">Cliente</label><select name="client" id="saleClient" required></select></div><div><label class="field">Produto</label><select name="stock" id="saleStock" required></select></div><div><label class="field">Quantidade</label><input name="qty" type="number" min="1" required></div><div><label class="field">Preço unitário negociado (R$)</label><input name="price" id="salePrice" type="number" min="0" step=".01" required></div><div><label class="field">Data da venda</label><input name="date" type="date" required></div><div><label class="field">Forma de pagamento</label><select name="payment"><option>Pix</option><option>Dinheiro</option><option>Transferência</option><option>Cartão</option><option>A prazo</option></select></div></div><div class="actions"><button class="primary">Confirmar venda</button></div></form><p class="note">A venda registra o faturamento e reduz o estoque automaticamente. Retiradas que não sejam vendas devem ser registradas em Movimentações.</p></div><div class="panel"><div class="head"><h2>Histórico de vendas</h2><strong id="salesTotal">R$ 0,00</strong></div><div class="tablewrap"><table><thead><tr><th>Data</th><th>Cliente</th><th>Produto</th><th>Qtd.</th><th>Unitário</th><th>Total</th><th>Pagamento</th></tr></thead><tbody id="saleRows"></tbody></table></div></div></section>
+<section id="movimentos" class="hidden"><div class="panel"><h2>Movimentação sem venda</h2><p>Registre perdas, descarte, uso interno, doação, correção de inventário ou outras retiradas sem gerar faturamento.</p><form id="moveForm"><div class="formgrid"><div><label class="field">Produto</label><select name="stock" id="moveStock" required></select></div><div><label class="field">Tipo de movimentação</label><select name="type"><option>Perda</option><option>Descarte</option><option>Uso interno</option><option>Doação</option><option>Ajuste de inventário</option><option>Outra retirada</option></select></div><div><label class="field">Quantidade a retirar</label><input name="qty" type="number" min="1" required></div><div><label class="field">Data</label><input name="date" type="date" required></div><div><label class="field">Motivo / observação</label><input name="reason" placeholder="Ex.: mudas danificadas"></div></div><div class="actions"><button class="primary">Registrar movimentação</button></div></form><p class="warn">Esta operação reduz o estoque, mas não cria venda nem altera o faturamento.</p></div><div class="panel"><h2>Histórico de movimentações</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th>Quantidade</th><th>Observação</th></tr></thead><tbody id="moveRows"></tbody></table></div></div></section>
+<p class="note">Demonstração local: os dados ficam salvos neste navegador/dispositivo. Esta versão ainda não sincroniza entre aparelhos e não possui login, banco em nuvem ou backup automático. Não use dados sensíveis ou dados reais de clientes até implantarmos autenticação, backups e controles de acesso.</p>
 </main>
 <script>
-const KEY='viveiro-manager-v1';
-let db=JSON.parse(localStorage.getItem(KEY)||'{"production":[],"stock":[],"clients":[],"orders":[]}');
-const $=s=>document.querySelector(s);
-const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('#today').textContent=new Date().toLocaleDateString('pt-BR',{dateStyle:'medium'});
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['inicio','producao','estoque','clientes','pedidos'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==b.dataset.tab));}));
-function rows(id,items,fn){$(id).innerHTML=items.length?items.map(fn).join(''):'<tr><td colspan="8" class="empty">Nenhum registro ainda.</td></tr>'}
-$('#prodForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.production.push({id:crypto.randomUUID(),species:f.get('species'),lot:f.get('lot'),qty:+f.get('qty'),date:f.get('date'),stage:f.get('stage')});e.target.reset();save()});
-$('#stockForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.stock.push({id:crypto.randomUUID(),species:f.get('species'),qty:+f.get('qty'),price:+f.get('price')});e.target.reset();save()});
-$('#clientForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.clients.push({id:crypto.randomUUID(),name:f.get('name'),phone:f.get('phone'),city:f.get('city')});e.target.reset();save()});
-$('#orderForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),s=db.stock.find(x=>x.id===f.get('stock')),c=db.clients.find(x=>x.id===f.get('client')),q=+f.get('qty');if(!s||!c)return alert('Cadastre primeiro um cliente e um item no estoque.');if(q>s.qty)return alert('Quantidade maior que o estoque disponível.');s.qty-=q;db.orders.push({date:f.get('date'),client:c.name,product:s.species,qty:q,total:q*s.price});e.target.reset();save()});
+const KEY='viveiro-manager-v2';const blank={production:[],stock:[],clients:[],sales:[],moves:[]};let db=JSON.parse(localStorage.getItem(KEY)||'null');if(!db){const old=JSON.parse(localStorage.getItem('viveiro-manager-v1')||'null');db=old?{production:old.production||[],stock:old.stock||[],clients:old.clients||[],sales:(old.orders||[]).map(o=>({id:crypto.randomUUID(),date:o.date,client:o.client,product:o.product,qty:o.qty,price:o.qty?o.total/o.qty:0,total:o.total,payment:'Não informado'})),moves:[]}:blank;localStorage.setItem(KEY,JSON.stringify(db));}const $=s=>document.querySelector(s),money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const today=new Date().toISOString().slice(0,10);$('#today').textContent=new Date().toLocaleDateString('pt-BR',{dateStyle:'medium'});
+function go(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));['inicio','producao','estoque','clientes','vendas','movimentos'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function table(id,arr,fn){$(id).innerHTML=arr.length?arr.map(fn).join(''):'<tr><td colspan="9" class="empty">Nenhum registro ainda.</td></tr>'}
+$('#prodForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.production.push({id:crypto.randomUUID(),species:f.get('species'),lot:f.get('lot'),qty:+f.get('qty'),date:f.get('date'),stage:f.get('stage')});e.target.reset();save()};
+$('#stockForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.stock.push({id:crypto.randomUUID(),species:f.get('species'),qty:+f.get('qty'),price:+f.get('price')});e.target.reset();save()};
+$('#clientForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.clients.push({id:crypto.randomUUID(),name:f.get('name'),phone:f.get('phone'),city:f.get('city')});e.target.reset();save()};
+$('#saleStock').onchange=()=>{let s=db.stock.find(x=>x.id===$('#saleStock').value);if(s)$('#salePrice').value=s.price};
+$('#saleForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),s=db.stock.find(x=>x.id===f.get('stock')),c=db.clients.find(x=>x.id===f.get('client')),q=+f.get('qty');if(!s||!c)return alert('Cadastre um cliente e um produto primeiro.');if(q>s.qty)return alert('Quantidade maior que o estoque disponível.');let sale={id:crypto.randomUUID(),date:f.get('date'),client:c.name,product:s.species,qty:q,price:+f.get('price'),total:q*(+f.get('price')),payment:f.get('payment')};s.qty-=q;db.sales.push(sale);e.target.reset();save()};
+$('#moveForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),s=db.stock.find(x=>x.id===f.get('stock')),q=+f.get('qty');if(!s)return alert('Selecione um produto.');if(q>s.qty)return alert('Quantidade maior que o estoque disponível.');db.moves.push({date:f.get('date'),product:s.species,type:f.get('type'),qty:q,reason:f.get('reason')});s.qty-=q;e.target.reset();save()};
+window.removeProduct=id=>{let s=db.stock.find(x=>x.id===id);if(!s)return;let q=prompt('Quantas unidades deseja retirar? Para excluir o cadastro inteiro, digite '+s.qty+'. Esta retirada não será registrada como venda.');if(q===null)return;q=Number(q);if(!Number.isInteger(q)||q<1||q>s.qty)return alert('Quantidade inválida.');let reason=prompt('Motivo da retirada (ex.: descarte, perda, ajuste):')||'Retirada manual';db.moves.push({date:today,product:s.species,type:reason,qty:q,reason:'Retirada pelo estoque'});s.qty-=q;if(s.qty===0){if(confirm('O estoque chegou a zero. Deseja remover também o cadastro deste produto?'))db.stock=db.stock.filter(x=>x.id!==id)}save()};
+window.deleteProduct=id=>{let s=db.stock.find(x=>x.id===id);if(!s)return;if(!confirm('Remover o cadastro deste produto? Isso não registra venda. Se houver quantidade em estoque, ela será baixada como ajuste de inventário.'))return;if(s.qty>0)db.moves.push({date:today,product:s.species,type:'Remoção de cadastro / ajuste',qty:s.qty,reason:'Produto removido manualmente'});db.stock=db.stock.filter(x=>x.id!==id);save()};
 function render(){
-$('#mProdu').textContent=db.production.reduce((a,x)=>a+x.qty,0).toLocaleString('pt-BR');
-$('#mStock').textContent=db.stock.reduce((a,x)=>a+x.qty,0).toLocaleString('pt-BR');
-$('#mOrders').textContent=db.orders.length;
-$('#mSales').textContent=money(db.orders.reduce((a,x)=>a+x.total,0));
-rows('#prodRows',db.production,x=>`<tr><td>${esc(x.lot)}</td><td>${esc(x.species)}</td><td>${x.qty.toLocaleString('pt-BR')}</td><td><span class="pill">${esc(x.stage)}</span></td><td>${esc(x.date)}</td><td><button class="small danger" onclick="removeItem('production','${x.id}')">Excluir</button></td></tr>`);
-rows('#stockRows',db.stock,x=>`<tr><td>${esc(x.species)}</td><td>${x.qty.toLocaleString('pt-BR')}</td><td>${money(x.price)}</td><td>${money(x.qty*x.price)}</td><td><button class="small danger" onclick="removeItem('stock','${x.id}')">Excluir</button></td></tr>`);
-rows('#clientRows',db.clients,x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.city)}</td><td><button class="small danger" onclick="removeItem('clients','${x.id}')">Excluir</button></td></tr>`);
-rows('#orderRows',db.orders,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.client)}</td><td>${esc(x.product)}</td><td>${x.qty.toLocaleString('pt-BR')}</td><td>${money(x.total)}</td></tr>`);
-$('#orderClient').innerHTML='<option value="">Selecione...</option>'+db.clients.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
-$('#orderStock').innerHTML='<option value="">Selecione...</option>'+db.stock.filter(x=>x.qty>0).map(x=>`<option value="${x.id}">${esc(x.species)} — ${x.qty} disponíveis</option>`).join('');
+$('#mProdu').textContent=db.production.reduce((a,x)=>a+x.qty,0).toLocaleString('pt-BR');$('#mStock').textContent=db.stock.reduce((a,x)=>a+x.qty,0).toLocaleString('pt-BR');$('#mSales').textContent=db.sales.length;let revenue=db.sales.reduce((a,x)=>a+x.total,0);$('#mRevenue').textContent=money(revenue);$('#salesTotal').textContent=money(revenue);
+table('#prodRows',db.production,x=>`<tr><td>${esc(x.lot)}</td><td>${esc(x.species)}</td><td>${x.qty.toLocaleString('pt-BR')}</td><td><span class="pill">${esc(x.stage)}</span></td><td>${esc(x.date)}</td><td><button class="small danger" onclick="removeProduction('${x.id}')">Excluir</button></td></tr>`);
+table('#stockRows',db.stock,x=>`<tr><td>${esc(x.species)}</td><td>${x.qty.toLocaleString('pt-BR')}</td><td>${money(x.price)}</td><td>${money(x.qty*x.price)}</td><td><button class="small" onclick="removeProduct('${x.id}')">Retirar qtd.</button> <button class="small danger" onclick="deleteProduct('${x.id}')">Remover produto</button></td></tr>`);
+table('#clientRows',db.clients,x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.city)}</td><td><button class="small danger" onclick="deleteClient('${x.id}')">Excluir</button></td></tr>`);
+table('#saleRows',db.sales,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.client)}</td><td>${esc(x.product)}</td><td>${x.qty}</td><td>${money(x.price)}</td><td>${money(x.total)}</td><td>${esc(x.payment)}</td></tr>`);
+table('#moveRows',db.moves,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.product)}</td><td>${esc(x.type)}</td><td>${x.qty}</td><td>${esc(x.reason)}</td></tr>`);
+$('#saleClient').innerHTML='<option value="">Selecione...</option>'+db.clients.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+const options='<option value="">Selecione...</option>'+db.stock.filter(x=>x.qty>0).map(x=>`<option value="${x.id}">${esc(x.species)} — ${x.qty} disponíveis</option>`).join('');$('#saleStock').innerHTML=options;$('#moveStock').innerHTML=options;
+$('#recentSales').innerHTML=db.sales.length?db.sales.slice(-4).reverse().map(x=>`<p>${esc(x.client)} — ${esc(x.product)} <strong>${money(x.total)}</strong></p>`).join(''):'Nenhuma venda registrada.';
 }
-window.removeItem=(type,id)=>{if(confirm('Excluir este registro?')){db[type]=db[type].filter(x=>x.id!==id);save()}};
-render();
-</script>
-</body></html>
+window.removeProduction=id=>{if(confirm('Excluir este lote de produção?')){db.production=db.production.filter(x=>x.id!==id);save()}};window.deleteClient=id=>{if(confirm('Excluir cliente? O histórico de vendas será preservado.')){db.clients=db.clients.filter(x=>x.id!==id);save()}};render();
+</script></body></html>
