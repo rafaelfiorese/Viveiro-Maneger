@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viveiro Manager</title>
+<style>
+:root{--green:#176b45;--green2:#e8f3ed;--ink:#17231d;--muted:#68766e;--line:#e4eae6;--bg:#f5f8f6;--white:#fff;--red:#b33b36}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:#123f2d;color:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:750;letter-spacing:.2px}.brand small{display:block;font-size:12px;font-weight:400;opacity:.75}
+main{max-width:1180px;margin:24px auto;padding:0 16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+button,.tab{border:0;border-radius:9px;padding:10px 14px;font-weight:650;cursor:pointer;background:#e8eee9;color:#244333}
+button.primary,.tab.active{background:var(--green);color:white}button.danger{background:#fae9e8;color:var(--red)}button.small{padding:7px 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 8px #102d1b08}
+.metric label{color:var(--muted);font-size:13px}.metric strong{display:block;font-size:27px;margin-top:5px}
+.panel{margin-bottom:16px}.panel h2{font-size:17px;margin:0 0 14px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+input,select{width:100%;padding:10px 11px;border:1px solid #d8e2db;border-radius:8px;background:white;font:inherit;color:var(--ink)}
+label.field{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.actions{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:650;background:#f8faf8}
+.tablewrap{overflow:auto}.empty{padding:22px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}.pill{display:inline-block;background:var(--green2);color:var(--green);padding:3px 8px;border-radius:30px;font-size:12px;font-weight:650}
+.note{font-size:12px;color:var(--muted);margin-top:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:460px){.formgrid{grid-template-columns:1fr}.grid{gap:8px}.metric strong{font-size:22px}main{margin:15px auto}}
+</style>
+</head>
+<body>
+<header><div class="brand">🌱 Viveiro Manager<small>Gestão simples da produção e das vendas</small></div><div id="today"></div></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="inicio">Visão geral</button>
+<button class="tab" data-tab="producao">Produção</button>
+<button class="tab" data-tab="estoque">Estoque</button>
+<button class="tab" data-tab="clientes">Clientes</button>
+<button class="tab" data-tab="pedidos">Pedidos</button>
+</nav>
+
+<section id="inicio">
+<div class="grid">
+<div class="card metric"><label>Mudas em produção</label><strong id="mProdu">0</strong></div>
+<div class="card metric"><label>Estoque pronto</label><strong id="mStock">0</strong></div>
+<div class="card metric"><label>Pedidos registrados</label><strong id="mOrders">0</strong></div>
+<div class="card metric"><label>Vendas registradas</label><strong id="mSales">R$ 0,00</strong></div>
+</div>
+<div class="two">
+<div class="panel"><h2>Resumo da operação</h2><p>Use os módulos acima para registrar lotes, estoque, clientes e pedidos.</p><p><span class="pill">Dica</span> Cadastre primeiro um lote de produção e depois registre as mudas prontas no estoque.</p></div>
+<div class="panel"><h2>Comece por aqui</h2><p>1. Registre a produção por espécie e lote.</p><p>2. Atualize o estoque quando as mudas estiverem prontas.</p><p>3. Cadastre clientes e registre pedidos.</p></div>
+</div>
+</section>
+
+<section id="producao" class="hidden">
+<div class="panel">
+<div class="section-head"><h2>Novo lote de produção</h2></div>
+<form id="prodForm">
+<div class="formgrid">
+<div><label class="field">Espécie / variedade</label><input name="species" required placeholder="Ex.: Eucalipto urograndis"></div>
+<div><label class="field">Identificação do lote</label><input name="lot" required placeholder="Ex.: EUC-001"></div>
+<div><label class="field">Quantidade inicial de mudas</label><input name="qty" type="number" min="1" required></div>
+<div><label class="field">Data de início</label><input name="date" type="date" required></div>
+<div><label class="field">Etapa</label><select name="stage"><option>Semeadura</option><option>Germinação</option><option>Crescimento</option><option>Rustificação</option><option>Pronto para venda</option></select></div>
+</div><div class="actions"><button class="primary">Adicionar lote</button></div>
+</form></div>
+<div class="panel"><h2>Lotes cadastrados</h2><div class="tablewrap"><table><thead><tr><th>Lote</th><th>Espécie</th><th>Quantidade</th><th>Etapa</th><th>Início</th><th></th></tr></thead><tbody id="prodRows"></tbody></table></div></div>
+</section>
+
+<section id="estoque" class="hidden">
+<div class="panel"><h2>Registrar estoque pronto para venda</h2>
+<form id="stockForm"><div class="formgrid">
+<div><label class="field">Espécie / variedade</label><input name="species" required placeholder="Ex.: Eucalipto urograndis"></div>
+<div><label class="field">Quantidade disponível</label><input name="qty" type="number" min="1" required></div>
+<div><label class="field">Preço unitário (R$)</label><input name="price" type="number" min="0" step=".01" required></div>
+</div><div class="actions"><button class="primary">Adicionar ao estoque</button></div></form></div>
+<div class="panel"><h2>Estoque disponível</h2><div class="tablewrap"><table><thead><tr><th>Espécie</th><th>Quantidade</th><th>Preço unitário</th><th>Valor potencial</th><th></th></tr></thead><tbody id="stockRows"></tbody></table></div></div>
+</section>
+
+<section id="clientes" class="hidden">
+<div class="panel"><h2>Novo cliente</h2><form id="clientForm"><div class="formgrid">
+<div><label class="field">Nome / empresa</label><input name="name" required></div>
+<div><label class="field">Telefone</label><input name="phone" placeholder="(xx) xxxxx-xxxx"></div>
+<div><label class="field">Cidade</label><input name="city"></div>
+</div><div class="actions"><button class="primary">Cadastrar cliente</button></div></form></div>
+<div class="panel"><h2>Clientes cadastrados</h2><div class="tablewrap"><table><thead><tr><th>Nome</th><th>Telefone</th><th>Cidade</th><th></th></tr></thead><tbody id="clientRows"></tbody></table></div></div>
+</section>
+
+<section id="pedidos" class="hidden">
+<div class="panel"><h2>Novo pedido</h2><form id="orderForm"><div class="formgrid">
+<div><label class="field">Cliente</label><select name="client" id="orderClient" required></select></div>
+<div><label class="field">Produto / espécie</label><select name="stock" id="orderStock" required></select></div>
+<div><label class="field">Quantidade</label><input name="qty" type="number" min="1" required></div>
+<div><label class="field">Data</label><input name="date" type="date" required></div>
+</div><div class="actions"><button class="primary">Registrar pedido</button></div></form><p class="note">Ao registrar o pedido, a quantidade é descontada do estoque disponível. Esta versão não possui cancelamento ou estorno automático.</p></div>
+<div class="panel"><h2>Pedidos registrados</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Cliente</th><th>Produto</th><th>Quantidade</th><th>Total</th></tr></thead><tbody id="orderRows"></tbody></table></div></div>
+</section>
+<p class="note">Versão inicial de demonstração: os dados ficam salvos somente neste navegador/dispositivo. Ainda não há login, sincronização em nuvem, backup automático ou separação entre empresas. Não utilize dados sensíveis ou dados reais de clientes nesta versão.</p>
+</main>
+<script>
+const KEY='viveiro-manager-v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"production":[],"stock":[],"clients":[],"orders":[]}');
+const $=s=>document.querySelector(s);
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#today').textContent=new Date().toLocaleDateString('pt-BR',{dateStyle:'medium'});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['inicio','producao','estoque','clientes','pedidos'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==b.dataset.tab));}));
+function rows(id,items,fn){$(id).innerHTML=items.length?items.map(fn).join(''):'<tr><td colspan="8" class="empty">Nenhum registro ainda.</td></tr>'}
+$('#prodForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.production.push({id:crypto.randomUUID(),species:f.get('species'),lot:f.get('lot'),qty:+f.get('qty'),date:f.get('date'),stage:f.get('stage')});e.target.reset();save()});
+$('#stockForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.stock.push({id:crypto.randomUUID(),species:f.get('species'),qty:+f.get('qty'),price:+f.get('price')});e.target.reset();save()});
+$('#clientForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.clients.push({id:crypto.randomUUID(),name:f.get('name'),phone:f.get('phone'),city:f.get('city')});e.target.reset();save()});
+$('#orderForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),s=db.stock.find(x=>x.id===f.get('stock')),c=db.clients.find(x=>x.id===f.get('client')),q=+f.get('qty');if(!s||!c)return alert('Cadastre primeiro um cliente e um item no estoque.');if(q>s.qty)return alert('Quantidade maior que o estoque disponível.');s.qty-=q;db.orders.push({date:f.get('date'),client:c.name,product:s.species,qty:q,total:q*s.price});e.target.reset();save()});
+function render(){
+$('#mProdu').textContent=db.production.reduce((a,x)=>a+x.qty,0).toLocaleString('pt-BR');
+$('#mStock').textContent=db.stock.reduce((a,x)=>a+x.qty,0).toLocaleString('pt-BR');
+$('#mOrders').textContent=db.orders.length;
+$('#mSales').textContent=money(db.orders.reduce((a,x)=>a+x.total,0));
+rows('#prodRows',db.production,x=>`<tr><td>${esc(x.lot)}</td><td>${esc(x.species)}</td><td>${x.qty.toLocaleString('pt-BR')}</td><td><span class="pill">${esc(x.stage)}</span></td><td>${esc(x.date)}</td><td><button class="small danger" onclick="removeItem('production','${x.id}')">Excluir</button></td></tr>`);
+rows('#stockRows',db.stock,x=>`<tr><td>${esc(x.species)}</td><td>${x.qty.toLocaleString('pt-BR')}</td><td>${money(x.price)}</td><td>${money(x.qty*x.price)}</td><td><button class="small danger" onclick="removeItem('stock','${x.id}')">Excluir</button></td></tr>`);
+rows('#clientRows',db.clients,x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.city)}</td><td><button class="small danger" onclick="removeItem('clients','${x.id}')">Excluir</button></td></tr>`);
+rows('#orderRows',db.orders,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.client)}</td><td>${esc(x.product)}</td><td>${x.qty.toLocaleString('pt-BR')}</td><td>${money(x.total)}</td></tr>`);
+$('#orderClient').innerHTML='<option value="">Selecione...</option>'+db.clients.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+$('#orderStock').innerHTML='<option value="">Selecione...</option>'+db.stock.filter(x=>x.qty>0).map(x=>`<option value="${x.id}">${esc(x.species)} — ${x.qty} disponíveis</option>`).join('');
+}
+window.removeItem=(type,id)=>{if(confirm('Excluir este registro?')){db[type]=db[type].filter(x=>x.id!==id);save()}};
+render();
+</script>
+</body></html>
