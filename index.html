@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#145c3b"><title>Viveiro Manager v0.9</title>
+<meta name="theme-color" content="#145c3b"><title>Viveiro Manager v1.0</title>
 <style>
 :root{--green:#176b45;--deep:#145c3b;--pale:#eaf4ee;--bg:#f5f8f6;--ink:#17251d;--muted:#6c7b72;--line:#e1e9e3;--white:#fff;--red:#b33b36;--amber:#94600c;--shadow:0 5px 18px #173d280a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -11,6 +11,49 @@ main{max-width:1200px;margin:20px auto;padding:0 15px}
 nav{display:flex;gap:7px;overflow:auto;padding:2px 0 13px;scrollbar-width:thin}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#31513e;padding:10px 13px;border-radius:10px;font-weight:700;cursor:pointer}.tab.active,.primary{background:var(--green)!important;color:white!important;border-color:var(--green)!important}
 h1{font-size:23px;margin:3px 0}.sub{color:var(--muted);margin:3px 0 17px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}.metric,.panel{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--shadow)}.metric label{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:24px;margin-top:5px;letter-spacing:-.5px}.panel{margin-bottom:14px}.panel h2{font-size:16px;margin:0 0 13px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}input,select,textarea{width:100%;min-height:40px;padding:9px 10px;border:1px solid #d7e1da;border-radius:9px;background:#fff;color:var(--ink);font:inherit}button{cursor:pointer}.btn{border:0;border-radius:9px;padding:10px 13px;font-weight:700;background:#e9efeb;color:#284936}.btn.primary{background:var(--green);color:#fff}.btn.danger{background:#fbeceb;color:var(--red)}.btn.ghost{background:#fff;border:1px solid var(--line)}.btn.sm{font-size:12px;padding:6px 9px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#f8faf8}.empty{text-align:center;color:var(--muted);padding:22px}.pill{display:inline-block;border-radius:30px;padding:3px 8px;background:var(--pale);color:var(--green);font-size:11px;font-weight:700}.pill.warn{background:#fff4dc;color:var(--amber)}.pill.red{background:#fbeceb;color:var(--red)}.hidden{display:none!important}.note{font-size:12px;color:var(--muted);margin-top:9px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar input{max-width:230px}.amount{font-size:25px;font-weight:800;color:var(--green)}.negative{color:var(--red)}.notice{background:#fff7e5;color:#74520d;padding:10px 12px;border-radius:9px;font-size:12px;margin:10px 0}.quick{display:flex;gap:8px;flex-wrap:wrap}.emptybox{color:var(--muted);padding:14px 0}footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}header{padding:14px 16px}}@media(max-width:460px){.formgrid{grid-template-columns:1fr}.metric strong{font-size:21px}.metric,.panel{padding:12px}main{margin:13px auto}}
+
+/* Viveiro Manager 1.0 — premium visual system */
+:root{--green:#176b45;--deep:#0f3d2e;--pale:#dff2e6;--bg:#f5f7f6;--ink:#17251d;--muted:#6b7971;--line:#dce6df;--white:#fff;--red:#b33b36;--amber:#94600c;--shadow:0 8px 26px rgba(17,55,37,.055);--surface:#fff;--surface-soft:#eef4f0;--focus:#2d9b63}
+body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;transition:background .2s,color .2s}
+header{background:var(--deep);padding:17px max(20px,calc((100% - 1240px)/2));min-height:76px}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;letter-spacing:-.65px}
+.brand:before{content:"";display:inline-block;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#238b58,#0c4a34);box-shadow:inset 0 1px 0 #ffffff35}
+.brand small{font-size:10px;letter-spacing:.11em;text-transform:uppercase;margin-top:2px}
+main{max-width:1240px;margin:25px auto;padding:0 20px}
+nav{gap:6px;padding:5px 0 16px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 14px;border-radius:11px;font-weight:650;transition:all .18s}
+.tab:hover{background:var(--surface-soft);color:var(--ink)}
+.tab.active,.primary{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important;box-shadow:0 3px 9px #176b4520}
+h1{font-size:27px;letter-spacing:-.8px;font-weight:750;margin:4px 0}
+.sub{font-size:13px;color:var(--muted);margin:4px 0 20px}
+.grid{gap:14px;margin:16px 0}
+.metric,.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow)}
+.metric label{font-size:11px;font-weight:650;letter-spacing:.025em;text-transform:uppercase;color:var(--muted)}
+.metric strong{font-size:25px;letter-spacing:-.7px;font-weight:750}
+.panel h2{font-size:15px;letter-spacing:-.2px;font-weight:700}
+.btn{border-radius:10px;padding:10px 14px;font-weight:650;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+input,select,textarea{border-color:var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:42px}
+input:focus,select:focus,textarea:focus{outline:3px solid #2d9b6320;border-color:var(--focus)}
+table{min-width:620px}th{background:var(--surface-soft);color:var(--muted);font-size:10px;letter-spacing:.07em}
+td{color:var(--ink)}.pill{font-weight:650}
+footer{padding:25px 12px;color:var(--muted)}
+.settings-theme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.theme-choice{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;padding:14px 12px;text-align:left;display:flex;align-items:center;gap:10px;font:inherit;font-weight:650}
+.theme-choice .theme-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface-soft);font-size:17px}
+.theme-choice.active{border-color:var(--green);background:var(--pale);color:var(--deep);box-shadow:0 0 0 2px #176b4510}
+.theme-help{font-size:12px;color:var(--muted);margin-top:10px}
+body[data-theme="dark"]{--bg:#0b1b14;--ink:#edf5ef;--muted:#9aada1;--line:#20382c;--white:#12251b;--surface:#12251b;--surface-soft:#1a3024;--pale:#1b4530;--deep:#07150f;--shadow:0 8px 28px rgba(0,0,0,.18);--red:#ff8178;--amber:#e9b85e}
+body[data-theme="dark"] header{background:#07150f}
+body[data-theme="dark"] .tab{color:var(--muted)}
+body[data-theme="dark"] .tab.active{color:#fff}
+body[data-theme="dark"] .theme-choice.active{color:#dff2e6}
+body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background:#0e2017;color:var(--ink)}
+body[data-theme="dark"] th{background:#1a3024}
+body[data-theme="dark"] .notice{background:#382d16;color:#f2d38a}
+body[data-theme="dark"] .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+@media(max-width:760px){main{padding:0 14px;margin:16px auto}header{padding:13px 16px}.brand{font-size:19px}.grid{gap:10px}.metric{padding:13px}.metric strong{font-size:22px}.panel{padding:14px}nav{overflow-x:auto;scrollbar-width:none}.tab{padding:9px 11px}}
+@media(max-width:460px){.settings-theme{grid-template-columns:1fr}.theme-choice{padding:11px 13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric label{font-size:10px}h1{font-size:24px}}
 </style></head>
 <body>
 <header><div class="brand">🌱 Viveiro Manager<small>Gestão simples e profissional para viveiros</small></div><div class="date" id="today"></div></header>
@@ -57,8 +100,15 @@ h1{font-size:23px;margin:3px 0}.sub{color:var(--muted);margin:3px 0 17px}.grid{d
 <div class="panel"><h2>Histórico</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Produto</th><th>Operação</th><th>Tipo</th><th>Quantidade</th><th>Motivo</th></tr></thead><tbody id="moveRows"></tbody></table></div></div></section>
 <section id="reports" class="hidden"><h1>Relatórios e backup</h1><p class="sub">Exporte seus dados para conferência e segurança.</p><div class="panel"><h2>Resumo financeiro por período</h2><div class="formgrid"><div class="field"><label>Mês de referência</label><input id="reportMonth" type="month"></div></div><div id="reportSummary" class="grid"></div></div><div class="panel"><h2>Backup dos dados</h2><p class="note">Baixe uma cópia dos registros deste navegador. Guarde em local seguro.</p><div class="actions"><button class="btn primary" id="backup">Baixar backup JSON</button><label class="btn ghost" for="restore">Restaurar backup JSON</label><input id="restore" type="file" accept="application/json" class="hidden"></div></div></section>
 
-<section id="settings" class="hidden"><h1>Configurações</h1><p class="sub">Preferências e manutenção do Viveiro Manager.</p><div class="panel"><h2>Resetar sistema</h2><p>Apaga os registros operacionais deste navegador: produção, estoque, clientes, vendas, encomendas, movimentações e lançamentos financeiros. Mantém as configurações do sistema.</p><div class="notice">Esta ação não pode ser desfeita. Baixe um backup antes de continuar.</div><div class="actions"><button class="btn ghost" onclick="downloadBackup()">Baixar backup antes do reset</button><button class="btn danger" onclick="resetSystem()">Resetar sistema</button></div></div></section>
-<footer>Viveiro Manager v0.9 · Acompanhamento detalhado de lotes</footer>
+<section id="settings" class="hidden"><h1>Configurações</h1><p class="sub">Personalize sua experiência no Viveiro Manager.</p>
+<div class="panel"><h2>Aparência</h2><p class="sub">Escolha como o Viveiro Manager deve aparecer neste dispositivo.</p>
+<div class="settings-theme" role="group" aria-label="Tema do aplicativo">
+<button type="button" class="theme-choice" data-theme-choice="light"><span class="theme-icon">☀</span><span>Claro</span></button>
+<button type="button" class="theme-choice" data-theme-choice="dark"><span class="theme-icon">☾</span><span>Escuro</span></button>
+<button type="button" class="theme-choice" data-theme-choice="auto"><span class="theme-icon">◐</span><span>Automático</span></button>
+</div><p class="theme-help" id="themeHelp">Automático acompanha a aparência configurada no dispositivo.</p></div>
+<div class="panel"><h2>Resetar sistema</h2><p>Apaga os registros operacionais deste navegador: produção, estoque, clientes, vendas, encomendas, movimentações e lançamentos financeiros. Mantém as configurações do sistema.</p><div class="notice">Esta ação não pode ser desfeita. Baixe um backup antes de continuar.</div><div class="actions"><button class="btn ghost" onclick="downloadBackup()">Baixar backup antes do reset</button><button class="btn danger" onclick="resetSystem()">Resetar sistema</button></div></div></section>
+<footer>Viveiro Manager v1.0 · Gestão inteligente de viveiros</footer>
 </main>
 <script>
 const KEY='viveiro-manager-v4',OLD='viveiro-manager-v3';
@@ -130,5 +180,18 @@ let opts='<option value="">Selecione...</option>'+db.stock.filter(x=>x.qty>0).ma
 let activeOrders=(db.orders||[]).filter(o=>['Confirmada','Aguardando confirmação'].includes(o.status));$('#oCount').textContent=fmt(activeOrders.length);$('#oQty').textContent=fmt(total(activeOrders.filter(o=>o.status==='Confirmada'),o=>o.qty-(o.delivered||0)));$('#oPending').textContent=fmt(total(activeOrders.filter(o=>o.status==='Confirmada'),o=>o.qty-(o.delivered||0)));let names=[...new Set([...db.stock.map(x=>x.species),...activeOrders.map(x=>x.product),...db.production.filter(x=>!x.transferred).map(x=>x.species)])];let needs=names.map(name=>{let st=db.stock.find(x=>productKey(x.species)===productKey(name)),physical=Number(st?.qty||0),comm=committed(name),avail=Math.max(0,physical-comm),demand=total(activeOrders.filter(o=>o.status==='Confirmada'&&productKey(o.product)===productKey(name)),o=>o.qty-(o.delivered||0)),inprod=total(db.production.filter(x=>!x.transferred&&productKey(x.species)===productKey(name)),x=>Math.max(0,x.qty-(x.losses||0))),short=Math.max(0,demand-avail-inprod);return{name,physical,comm,avail,inprod,short}});$('#oNeed').textContent=fmt(total(needs,x=>x.short));table('#planningRows',needs,x=>`<tr><td>${esc(x.name)}</td><td>${fmt(x.physical)}</td><td>${fmt(x.comm)}</td><td>${fmt(x.avail)}</td><td>${fmt(x.inprod)}</td><td><b>${fmt(x.short)}</b></td></tr>`,6);table('#orderRows',(db.orders||[]).slice().reverse(),o=>`<tr><td>${esc(o.client)}</td><td>${esc(o.product)}</td><td>${fmt(o.qty)}</td><td>${fmt(o.delivered||0)}</td><td>${esc(o.due)}</td><td><span class="pill ${o.status==='Confirmada'?'':'warn'}">${esc(o.status)}</span></td><td>${o.status==='Aguardando confirmação'?`<button class="btn sm primary" onclick="confirmOrder('${o.id}')">Confirmar</button>`:''}${o.status==='Confirmada'?`<button class="btn sm primary" onclick="deliverOrder('${o.id}')">Entregar</button>`:''}${!['Concluída','Cancelada'].includes(o.status)?` <button class="btn sm danger" onclick="cancelOrder('${o.id}')">Cancelar</button>`:''}</td></tr>`,7);
 let rm=$('#reportMonth').value||m();$('#reportMonth').value=rm;let mi=total(db.sales.filter(x=>x.date?.startsWith(rm)),x=>x.received||0)+total(db.finance.filter(x=>x.type==='Receita'&&x.status==='Pago'&&x.date?.startsWith(rm)),x=>x.amount),me=total(db.finance.filter(x=>x.type==='Despesa'&&x.date?.startsWith(rm)),x=>Number(x.paid??(x.status==='Pago'?x.amount:0)));$('#reportSummary').innerHTML=`<div class="metric"><label>Receitas recebidas</label><strong>${money(mi)}</strong></div><div class="metric"><label>Despesas pagas</label><strong>${money(me)}</strong></div><div class="metric"><label>Resultado</label><strong>${money(mi-me)}</strong></div>`;
 }
+
+function applyTheme(){
+ const pref=db.settings?.theme||'auto';
+ const dark=pref==='dark'||(pref==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+ document.body.dataset.theme=dark?'dark':'light';
+ document.querySelectorAll('[data-theme-choice]').forEach(b=>{const active=b.dataset.themeChoice===pref;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+ const help=$('#themeHelp');if(help)help.textContent=pref==='auto'?'Automático acompanha a aparência configurada no dispositivo.':pref==='dark'?'Modo escuro ativado neste dispositivo.':'Modo claro ativado neste dispositivo.';
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#07150f':'#0f3d2e';
+}
+document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{db.settings=db.settings||{};db.settings.theme=b.dataset.themeChoice;localStorage.setItem(KEY,JSON.stringify(db));applyTheme()}));
+if(window.matchMedia){const media=window.matchMedia('(prefers-color-scheme: dark)');media.addEventListener?.('change',()=>{if((db.settings?.theme||'auto')==='auto')applyTheme()})}
+applyTheme();
+
 $('#financeFilter').onchange=render;$('#reportMonth').onchange=render;$('#lotSearch').oninput=render;$('#lotStageFilter').onchange=render;$('#saleDate').value=today();$('#stockAddDate').value=today();render();
 </script></body></html>
